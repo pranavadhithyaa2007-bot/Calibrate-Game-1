@@ -495,9 +495,74 @@ function toggleRun() {
 }
 
 // Drawing
+function drawRoomBackground(ox, oy, ts) {
+  const boardW = level.cols * ts;
+  const boardH = level.rows * ts;
+
+  // Clean futuristic lab-bay backdrop
+  const bgGrad = ctx.createRadialGradient(
+    canvas.width / 2,
+    canvas.height / 2,
+    ts,
+    canvas.width / 2,
+    canvas.height / 2,
+    Math.max(canvas.width, canvas.height) * 0.75
+  );
+  bgGrad.addColorStop(0, "#111a30");
+  bgGrad.addColorStop(1, "#080c17");
+  ctx.fillStyle = bgGrad;
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  // Subtle bay floor frame
+  ctx.fillStyle = "#0d1426";
+  ctx.fillRect(ox - 4, oy - 4, boardW + 8, boardH + 8);
+  ctx.strokeStyle = "rgba(56, 189, 248, 0.25)";
+  ctx.lineWidth = 2;
+  ctx.strokeRect(ox - 4, oy - 4, boardW + 8, boardH + 8);
+  ctx.lineWidth = 1;
+}
+
+function drawStorageBox(px, py, ts, gx, gy) {
+  const pad = 3;
+  const bx = px + pad;
+  const by = py + pad;
+  const bw = ts - pad * 2;
+  const bh = ts - pad * 2;
+
+  // Crate body
+  ctx.fillStyle = "#1e293b";
+  ctx.fillRect(bx, by, bw, bh);
+
+  // Top metallic bevel
+  ctx.fillStyle = "#283548";
+  ctx.fillRect(bx + 2, by + 2, bw - 4, bh * 0.35);
+
+  // Crate border
+  ctx.strokeStyle = "#475569";
+  ctx.lineWidth = 1.5;
+  ctx.strokeRect(bx, by, bw, bh);
+  ctx.lineWidth = 1;
+
+  // Inner recessed panel
+  ctx.strokeStyle = "#0f172a";
+  ctx.strokeRect(bx + 5, by + 5, bw - 10, bh - 10);
+
+  // Futuristic status LED strip (varies deterministically by grid position)
+  const ledColors = ["#38bdf8", "#f59e0b", "#10b981"];
+  const ledColor = ledColors[(gx + gy) % ledColors.length];
+  ctx.fillStyle = ledColor;
+  ctx.fillRect(bx + 8, by + bh - 9, bw * 0.35, 3);
+
+  // Small barcode / tag mark
+  ctx.fillStyle = "rgba(148, 163, 184, 0.45)";
+  ctx.fillRect(bx + bw - 14, by + 8, 6, 3);
+}
+
 function draw() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   const { ox, oy, ts } = getGridOffset();
+
+  drawRoomBackground(ox, oy, ts);
 
   for (let y = 0; y < level.rows; y++) {
     for (let x = 0; x < level.cols; x++) {
@@ -505,16 +570,19 @@ function draw() {
       const py = oy + y * ts;
       const cell = level.grid[y][x];
 
-      // Base floor
-      ctx.fillStyle = cell === "#" ? "#1e293b" : "#0f172a";
+      // Clean 2D floor tile with subtle alternating checker tint
+      ctx.fillStyle = (x + y) % 2 === 0 ? "#0f172a" : "#111b31";
       ctx.fillRect(px, py, ts, ts);
-      ctx.strokeStyle = "#1e293b";
+      ctx.strokeStyle = "rgba(30, 41, 59, 0.85)";
       ctx.lineWidth = 1;
       ctx.strokeRect(px, py, ts, ts);
 
+      // Subtle floor corner dot
+      ctx.fillStyle = "rgba(56, 189, 248, 0.12)";
+      ctx.fillRect(px + 2, py + 2, 2, 2);
+
       if (cell === "#") {
-        ctx.fillStyle = "#334155";
-        ctx.fillRect(px + 3, py + 3, ts - 6, ts - 6);
+        drawStorageBox(px, py, ts, x, y);
       } else if (cell === "X") {
         ctx.fillStyle = "rgba(244, 63, 94, 0.25)";
         ctx.fillRect(px + 2, py + 2, ts - 4, ts - 4);
