@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calibrate: Lost and Found Bots</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🤖</div>
+        <div>
+          <h1>CALIBRATE</h1>
+          <p class="subtitle">Lost &amp; Found Bots</p>
+        </div>
+      </div>
+
+      <div class="level-bar">
+        <button id="prevLevelBtn" class="icon-btn" title="Previous Level" aria-label="Previous Level">◀</button>
+        <div class="level-info">
+          <span id="levelBadge" class="level-badge">SECTOR 01</span>
+          <span id="levelName" class="level-name">First Steps</span>
+        </div>
+        <button id="nextLevelBtn" class="icon-btn" title="Next Level" aria-label="Next Level">▶</button>
+      </div>
+
+      <div class="top-actions">
+        <button id="soundBtn" class="btn btn-ghost" title="Toggle Sound">🔊 Sound</button>
+        <button id="helpBtn" class="btn btn-ghost" title="How to Play">❓ Guide</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="board-panel">
+        <div class="board-header">
+          <div id="statusPill" class="status-pill status-ready">READY TO CALIBRATE</div>
+          <div class="metrics">
+            <span>Steps: <strong id="stepCount">0</strong></span>
+            <span>Cores: <strong id="coreCount">0/0</strong></span>
+          </div>
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas id="gameCanvas" width="640" height="480"></canvas>
+          <div id="overlay" class="overlay hidden">
+            <div class="overlay-card">
+              <div id="overlayEmoji" class="overlay-emoji">✨</div>
+              <h2 id="overlayTitle">Calibration Complete!</h2>
+              <p id="overlayDesc">All lost bots reached their found docks.</p>
+              <div id="overlayStars" class="stars">★★★</div>
+              <div class="overlay-actions">
+                <button id="retryOverlayBtn" class="btn btn-secondary">Replay</button>
+                <button id="nextOverlayBtn" class="btn btn-primary">Next Sector ▶</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hint-bar">
+          <span id="levelHint">Click empty tiles to place a Directional Pad. Click a placed pad to rotate, right-click to remove.</span>
+        </div>
+      </section>
+
+      <aside class="control-panel">
+        <div class="panel-card">
+          <h3>Calibration Tools</h3>
+          <p class="panel-desc">Select a module, then click the grid to place.</p>
+          <div id="palette" class="palette">
+            <!-- Populated by game.js -->
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <h3>Simulation</h3>
+          <div class="sim-controls">
+            <button id="runBtn" class="btn btn-primary btn-lg">▶ Calibrate (Space)</button>
+            <div class="sim-row">
+              <button id="stepBtn" class="btn btn-secondary">⏭ Step</button>
+              <button id="resetBtn" class="btn btn-secondary">↺ Reset (R)</button>
+            </div>
+            <div class="sim-row">
+              <button id="clearBtn" class="btn btn-ghost">🗑 Clear Placed</button>
+              <button id="speedBtn" class="btn btn-ghost">⚡ 1x Speed</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-card legend-card">
+          <h3>Bay Legend</h3>
+          <ul class="legend-list">
+            <li><span class="swatch bot-cyan"></span> Lost Bot &amp; Matching Dock</li>
+            <li><span class="swatch bot-amber"></span> Secondary Bot &amp; Dock</li>
+            <li><span class="swatch core-swatch"></span> Data Core (Bonus)</li>
+            <li><span class="swatch plate-swatch"></span> Switch &amp; Laser Gate</li>
+            <li><span class="swatch warp-swatch"></span> Teleporter Pad</li>
+          </ul>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Help Modal -->
+  <div id="helpModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="helpTitle">Technician's Guide</h2>
+        <button id="closeHelpBtn" class="icon-btn" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Goal:</strong> Guide every <strong>Lost Bot</strong> to its color-matched <strong>Found Dock</strong>.</p>
+        <ul>
+          <li><strong>Place Modules:</strong> Select a tool from the right panel and click any open floor tile.</li>
+          <li><strong>Rotate / Remove:</strong> Click a placed module to rotate it 90° clockwise. Right-click to remove it.</li>
+          <li><strong>Run Calibration:</strong> Press <strong>Calibrate</strong> (or <kbd>Space</kbd>) to power on the bots. They move forward each tick until they hit a wall, hazard, or pad.</li>
+          <li><strong>Collisions:</strong> Bots hitting walls, hazards, active lasers, or each other will short-circuit!</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
